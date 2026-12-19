@@ -3147,3 +3147,59 @@ details-disclosure > details {
     100% { transform: rotate(360deg) translateX(1em) rotate(-360deg) scale(1.2); }
   }
 }
+
+/* Global styling for cta's */
+:root {
+  --buttons-radius: 999px;
+  --buttons-radius-outset: 999px;
+}
+
+.button,
+.shopify-challenge__button,
+.customer button,
+button.shopify-payment-button__button--unbranded {
+  --color-button: 229, 94, 37;
+  --color-button-text: 255, 255, 255;
+  background-color: #e55e25;
+  color: #ffffff;
+  border-radius: 999px;
+}
+
+.button:not([disabled]):hover,
+.shopify-challenge__button:hover,
+.customer button:hover,
+button.shopify-payment-button__button--unbranded:not([disabled]):hover {
+  --color-button: 207, 79, 34;
+  background-color: #cf4f22;
+}
+
+.button--secondary {
+  --color-button: 255, 255, 255;
+  --color-button-text: 229, 94, 37;
+  background-color: #ffffff;
+  color: #e55e25;
+}
+
+.button--secondary:not([disabled]):hover {
+  --color-button: 229, 94, 37;
+  --color-button-text: 255, 255, 255;
+  background-color: #e55e25;
+  color: #ffffff;
+}
+
+.shopify-payment-button__button,
+.shopify-payment-button [role="button"] {
+  border-radius: 999px !important;
+  overflow: hidden;
+}
+
+.ctl-btn {
+  border-radius: 999px;
+  background: #e55e25 !important;
+  color: #ffffff !important;
+}
+
+.ctl-btn:not(:disabled):hover {
+  background: #cf4f22 !important;
+}
+/* End of Global styling for cta's */
