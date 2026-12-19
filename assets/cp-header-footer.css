@@ -167,31 +167,40 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  color: #302f2f;
+  color: #e55e25;
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
-  border: 1px solid #f2f2f2;
+  background: #ffffff;
+  border: 1px solid #e55e25;
   border-radius: 50%;
   box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cp-cart-link:hover {
+  background: #e55e25;
+  color: #ffffff;
 }
 
 .cp-cart-link svg {
-  width: 20px;
-  height: 20px;
+  width: 40px;
+  height: 40px;
 }
 
 .cp-cart-link .cart-count-bubble {
   position: absolute;
-  top: -3px;
-  right: -3px;
+  top: -4px;
+  right: -4px;
   bottom: auto;
   left: auto;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
   border-radius: 50%;
+  background: #e55e25;
+  color: #ffffff;
+  border: 2px solid #ffffff;
   font-size: 11px;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
