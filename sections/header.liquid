@@ -1,4 +1,19 @@
+<link rel="stylesheet" href="{{ 'component-cart-notification.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- if settings.cart_type == 'drawer' -%}
+  {{ 'component-cart-drawer.css' | asset_url | stylesheet_tag }}
+  {{ 'component-cart.css' | asset_url | stylesheet_tag }}
+  {{ 'component-totals.css' | asset_url | stylesheet_tag }}
+  {{ 'component-price.css' | asset_url | stylesheet_tag }}
+  {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+  {{ 'component-loading-overlay.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 {{ 'cp-header-footer.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
+{%- if settings.cart_type == 'drawer' -%}
+  <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
 
 <header
   class="cp-header{% if section.settings.sticky_header %} cp-sticky{% endif %}"
@@ -17,17 +32,20 @@
           style="width: {{ settings.logo_width }}px;"
         >
       {%- else -%}
+        <span class="cp-logo-mark" style="background: {{ section.settings.accent_color }};">
+          {{ shop.name | slice: 0, 1 | upcase }}
+        </span>
         <span class="cp-logo-text">{{ shop.name | escape }}</span>
       {%- endif -%}
     </a>
 
-    {%- if section.settings.menu != blank -%}
-      <nav class="cp-nav" aria-label="Main navigation">
+    <nav class="cp-nav-pill" aria-label="Main navigation">
+      {%- if section.settings.menu != blank -%}
         <ul class="cp-nav-list">
           {%- for link in section.settings.menu.links -%}
             {%- if link.links != blank -%}
-              <li class="cp-nav-item cp-has-dropdown" data-cp-dropdown>
-                <button type="button" class="cp-nav-link cp-dropdown-btn" data-cp-dropdown-btn aria-expanded="false">
+              <li class="cp-nav-item" data-cp-dropdown>
+                <button type="button" class="cp-nav-link" data-cp-dropdown-btn aria-expanded="false">
                   {{ link.title | escape }}
                   <span class="cp-caret">&#9662;</span>
                 </button>
@@ -44,20 +62,20 @@
             {%- endif -%}
           {%- endfor -%}
         </ul>
-      </nav>
-    {%- endif -%}
+      {%- endif -%}
 
-    <div class="cp-actions">
-      {%- if section.settings.cta_label != blank and section.settings.cta_link != blank -%}
+      {%- if section.settings.cta_label != blank -%}
         <a
-          href="{{ section.settings.cta_link }}"
+          href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}"
           class="cp-cta"
-          style="background: {{ section.settings.btn_bg }}; color: {{ section.settings.btn_text }};"
+          style="background: {{ section.settings.accent_color }}; color: {{ section.settings.btn_text }};"
         >
           {{ section.settings.cta_label | escape }}
         </a>
       {%- endif -%}
+    </nav>
 
+    <div class="cp-actions">
       <a
         href="{{ routes.cart_url }}"
         class="cp-cart-link"
@@ -73,7 +91,7 @@
         -%}
         <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
         {%- if cart != empty -%}
-          <div class="cart-count-bubble">
+          <div class="cart-count-bubble" style="background: {{ section.settings.accent_color }}; color: #ffffff;">
             {%- if cart.item_count < 100 -%}
               <span aria-hidden="true">{{ cart.item_count }}</span>
             {%- endif -%}
@@ -107,17 +125,21 @@
         {%- endfor -%}
       </ul>
     {%- endif -%}
-    {%- if section.settings.cta_label != blank and section.settings.cta_link != blank -%}
+    {%- if section.settings.cta_label != blank -%}
       <a
-        href="{{ section.settings.cta_link }}"
+        href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}"
         class="cp-cta cp-mobile-cta"
-        style="background: {{ section.settings.btn_bg }}; color: {{ section.settings.btn_text }};"
+        style="background: {{ section.settings.accent_color }}; color: {{ section.settings.btn_text }};"
       >
         {{ section.settings.cta_label | escape }}
       </a>
     {%- endif -%}
   </div>
 </header>
+
+{%- if settings.cart_type == 'notification' -%}
+  {%- render 'cart-notification', color_scheme: 'background-1', desktop_menu_type: 'dropdown' -%}
+{%- endif -%}
 
 <script src="{{ 'cp-header.js' | asset_url }}" defer></script>
 
@@ -135,7 +157,8 @@
     {
       "type": "text",
       "id": "cta_label",
-      "label": "Button text"
+      "label": "Button text",
+      "default": "Shop Now"
     },
     {
       "type": "url",
@@ -164,13 +187,13 @@
       "type": "color",
       "id": "text_color",
       "label": "Text color",
-      "default": "#111111"
+      "default": "#1a1a1a"
     },
     {
       "type": "color",
-      "id": "btn_bg",
-      "label": "Button background",
-      "default": "#111111"
+      "id": "accent_color",
+      "label": "Accent / button color",
+      "default": "#e26437"
     },
     {
       "type": "color",

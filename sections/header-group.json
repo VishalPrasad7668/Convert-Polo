@@ -25,13 +25,13 @@
       "type": "header",
       "settings": {
         "menu": "main-menu",
-        "cta_label": "",
-        "cta_link": "",
+        "cta_label": "Shop Now",
+        "cta_link": "/collections/all",
         "show_cart": true,
         "sticky_header": true,
         "bg_color": "#ffffff",
-        "text_color": "#111111",
-        "btn_bg": "#111111",
+        "text_color": "#1a1a1a",
+        "accent_color": "#e26437",
         "btn_text": "#ffffff"
       }
     }

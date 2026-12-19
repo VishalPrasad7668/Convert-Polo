@@ -27,8 +27,11 @@
       "settings": {
         "show_social": true,
         "show_policy": true,
-        "bg_color": "#111111",
-        "text_color": "#ffffff"
+        "show_watermark": true,
+        "bg_color": "#f6f6f6",
+        "card_bg": "#ffffff",
+        "text_color": "#1a1a1a",
+        "accent_color": "#e26437"
       }
     }
   },

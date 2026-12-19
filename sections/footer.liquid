@@ -1,12 +1,13 @@
+{{ 'component-list-social.css' | asset_url | stylesheet_tag }}
 {{ 'cp-header-footer.css' | asset_url | stylesheet_tag }}
 
 <footer
   class="cp-footer"
-  style="background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};"
+  style="background: linear-gradient(to bottom, #ffffff 0%, #ffffff 72px, {{ section.settings.bg_color }} 72px, {{ section.settings.bg_color }} 100%); color: {{ section.settings.text_color }};"
 >
   <div class="cp-footer-inner">
     <div class="cp-footer-grid">
-      <div class="cp-footer-brand">
+      <div class="cp-footer-card" style="background: {{ section.settings.card_bg }};">
         <a href="{{ routes.root_url }}" class="cp-footer-logo">
           {%- if settings.brand_image != blank -%}
             <img
@@ -25,7 +26,10 @@
               style="width: {{ settings.logo_width }}px;"
             >
           {%- else -%}
-            <span>{{ shop.name | escape }}</span>
+            <span class="cp-logo-mark" style="background: {{ section.settings.accent_color }};">
+              {{ shop.name | slice: 0, 1 | upcase }}
+            </span>
+            <span class="cp-logo-text">{{ shop.name | escape }}</span>
           {%- endif -%}
         </a>
 
@@ -41,7 +45,7 @@
       </div>
 
       {%- for block in section.blocks -%}
-        <div class="cp-footer-col" {{ block.shopify_attributes }}>
+        <div class="cp-footer-card" style="background: {{ section.settings.card_bg }};" {{ block.shopify_attributes }}>
           {%- if block.settings.heading != blank -%}
             <h3 class="cp-footer-heading">{{ block.settings.heading | escape }}</h3>
           {%- endif -%}
@@ -58,6 +62,12 @@
         </div>
       {%- endfor -%}
     </div>
+
+    {%- if section.settings.show_watermark -%}
+      <div class="cp-footer-watermark" aria-hidden="true">
+        {{ shop.name | escape }}
+      </div>
+    {%- endif -%}
 
     <div class="cp-footer-bottom">
       <p class="cp-copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</p>
@@ -129,16 +139,34 @@
       "default": true
     },
     {
+      "type": "checkbox",
+      "id": "show_watermark",
+      "label": "Show large brand watermark",
+      "default": true
+    },
+    {
       "type": "color",
       "id": "bg_color",
-      "label": "Background color",
-      "default": "#111111"
+      "label": "Footer background",
+      "default": "#f6f6f6"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card background",
+      "default": "#ffffff"
     },
     {
       "type": "color",
       "id": "text_color",
       "label": "Text color",
-      "default": "#ffffff"
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Brand icon color",
+      "default": "#e26437"
     }
   ]
 }
