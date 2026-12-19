@@ -26,6 +26,8 @@
             <span class="cp-logo-mark" style="background: {{ section.settings.accent_color }};">
               {{ shop.name | slice: 0, 1 | upcase }}
             </span>
+          {%- endif -%}
+          {%- if section.settings.show_brand_name -%}
             <span class="cp-footer-brand-name">{{ shop.name | escape }}</span>
           {%- endif -%}
         </a>
@@ -123,6 +125,12 @@
     }
   ],
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_brand_name",
+      "label": "Show store name beside logo",
+      "default": true
+    },
     {
       "type": "checkbox",
       "id": "show_social",

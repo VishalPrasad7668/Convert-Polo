@@ -31,7 +31,7 @@
 
 <header class="cp-header" style="color: {{ section.settings.text_color }};" data-cp-header>
   <div class="cp-header-inner">
-    <a href="{{ routes.root_url }}" class="cp-logo">
+    <a href="{{ routes.root_url }}" class="cp-logo"{% unless section.settings.show_logo_text %} style="padding: 6px;"{% endunless %}>
       {%- if settings.logo != blank -%}
         <img
           src="{{ settings.logo | image_url: width: 320 }}"
@@ -45,6 +45,8 @@
         <span class="cp-logo-mark" style="background: {{ section.settings.accent_color }};">
           {{ shop.name | slice: 0, 1 | upcase }}
         </span>
+      {%- endif -%}
+      {%- if section.settings.show_logo_text -%}
         <span class="cp-logo-text">{{ shop.name | escape }}</span>
       {%- endif -%}
     </a>
@@ -158,6 +160,12 @@
   "name": "Header",
   "class": "section-header",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_logo_text",
+      "label": "Show store name beside logo",
+      "default": true
+    },
     {
       "type": "link_list",
       "id": "menu",
