@@ -1,11 +1,8 @@
 {{ 'component-list-social.css' | asset_url | stylesheet_tag }}
 {{ 'cp-header-footer.css' | asset_url | stylesheet_tag }}
 
-<footer
-  class="cp-footer"
-  style="background: linear-gradient(to bottom, #ffffff 0%, #ffffff 72px, {{ section.settings.bg_color }} 72px, {{ section.settings.bg_color }} 100%); color: {{ section.settings.text_color }};"
->
-  <div class="cp-footer-inner">
+<footer class="cp-footer" style="color: {{ section.settings.text_color }};">
+  <div class="cp-footer-cards">
     <div class="cp-footer-grid">
       <div class="cp-footer-card" style="background: {{ section.settings.card_bg }};">
         <a href="{{ routes.root_url }}" class="cp-footer-logo">
@@ -29,7 +26,7 @@
             <span class="cp-logo-mark" style="background: {{ section.settings.accent_color }};">
               {{ shop.name | slice: 0, 1 | upcase }}
             </span>
-            <span class="cp-logo-text">{{ shop.name | escape }}</span>
+            <span class="cp-footer-brand-name">{{ shop.name | escape }}</span>
           {%- endif -%}
         </a>
 
@@ -47,7 +44,7 @@
       {%- for block in section.blocks -%}
         <div class="cp-footer-card" style="background: {{ section.settings.card_bg }};" {{ block.shopify_attributes }}>
           {%- if block.settings.heading != blank -%}
-            <h3 class="cp-footer-heading">{{ block.settings.heading | escape }}</h3>
+            <h3 class="cp-footer-heading" style="color: {{ section.settings.accent_color }};">{{ block.settings.heading | escape }}</h3>
           {%- endif -%}
 
           {%- if block.type == 'link_list' and block.settings.menu != blank -%}
@@ -62,16 +59,16 @@
         </div>
       {%- endfor -%}
     </div>
+  </div>
 
+  <div class="cp-footer-bottom-band" style="background: {{ section.settings.bg_color }};">
     {%- if section.settings.show_watermark -%}
-      <div class="cp-footer-watermark" aria-hidden="true">
-        {{ shop.name | escape }}
-      </div>
+      <h4 class="cp-footer-watermark" aria-hidden="true">{{ shop.name | escape }}</h4>
     {%- endif -%}
 
-    <div class="cp-footer-bottom">
-      <p class="cp-copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</p>
-      {%- if section.settings.show_policy -%}
+    {%- if section.settings.show_policy -%}
+      <div class="cp-footer-bottom">
+        <p class="cp-copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</p>
         <ul class="cp-policies">
           {%- for policy in shop.policies -%}
             {%- if policy != blank -%}
@@ -79,8 +76,8 @@
             {%- endif -%}
           {%- endfor -%}
         </ul>
-      {%- endif -%}
-    </div>
+      </div>
+    {%- endif -%}
   </div>
 </footer>
 
@@ -135,8 +132,8 @@
     {
       "type": "checkbox",
       "id": "show_policy",
-      "label": "Show policy links",
-      "default": true
+      "label": "Show copyright and policy links",
+      "default": false
     },
     {
       "type": "checkbox",
@@ -147,8 +144,8 @@
     {
       "type": "color",
       "id": "bg_color",
-      "label": "Footer background",
-      "default": "#f6f6f6"
+      "label": "Bottom background",
+      "default": "#f8f8f8"
     },
     {
       "type": "color",
@@ -160,13 +157,13 @@
       "type": "color",
       "id": "text_color",
       "label": "Text color",
-      "default": "#1a1a1a"
+      "default": "#302f2f"
     },
     {
       "type": "color",
       "id": "accent_color",
-      "label": "Brand icon color",
-      "default": "#e26437"
+      "label": "Heading / icon color",
+      "default": "#e55e25"
     }
   ]
 }

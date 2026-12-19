@@ -1,3 +1,6 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&family=Lato:wght@400;700&family=Manrope:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ 'component-cart-notification.css' | asset_url }}" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 {%- if settings.cart_type == 'drawer' -%}
@@ -10,16 +13,23 @@
 {%- endif -%}
 {{ 'cp-header-footer.css' | asset_url | stylesheet_tag }}
 
+{%- if section.settings.sticky_header -%}
+  <style>
+    .section-header.shopify-section-group-header-group {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: transparent;
+    }
+  </style>
+{%- endif -%}
+
 <script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
 {%- if settings.cart_type == 'drawer' -%}
   <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
 
-<header
-  class="cp-header{% if section.settings.sticky_header %} cp-sticky{% endif %}"
-  style="background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};"
-  data-cp-header
->
+<header class="cp-header" style="color: {{ section.settings.text_color }};" data-cp-header>
   <div class="cp-header-inner">
     <a href="{{ routes.root_url }}" class="cp-logo">
       {%- if settings.logo != blank -%}
@@ -108,7 +118,7 @@
     </div>
   </div>
 
-  <div class="cp-mobile-nav" data-cp-mobile-nav hidden style="background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};">
+  <div class="cp-mobile-nav" data-cp-mobile-nav hidden>
     {%- if section.settings.menu != blank -%}
       <ul class="cp-mobile-list">
         {%- for link in section.settings.menu.links -%}
@@ -179,21 +189,15 @@
     },
     {
       "type": "color",
-      "id": "bg_color",
-      "label": "Background color",
-      "default": "#ffffff"
-    },
-    {
-      "type": "color",
       "id": "text_color",
       "label": "Text color",
-      "default": "#1a1a1a"
+      "default": "#302f2f"
     },
     {
       "type": "color",
       "id": "accent_color",
       "label": "Accent / button color",
-      "default": "#e26437"
+      "default": "#e55e25"
     },
     {
       "type": "color",

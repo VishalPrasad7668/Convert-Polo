@@ -26,12 +26,12 @@
       ],
       "settings": {
         "show_social": true,
-        "show_policy": true,
+        "show_policy": false,
         "show_watermark": true,
-        "bg_color": "#f6f6f6",
+        "bg_color": "#f8f8f8",
         "card_bg": "#ffffff",
-        "text_color": "#1a1a1a",
-        "accent_color": "#e26437"
+        "text_color": "#302f2f",
+        "accent_color": "#e55e25"
       }
     }
   },

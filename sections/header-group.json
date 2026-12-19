@@ -29,9 +29,8 @@
         "cta_link": "/collections/all",
         "show_cart": true,
         "sticky_header": true,
-        "bg_color": "#ffffff",
-        "text_color": "#1a1a1a",
-        "accent_color": "#e26437",
+        "text_color": "#302f2f",
+        "accent_color": "#e55e25",
         "btn_text": "#ffffff"
       }
     }
