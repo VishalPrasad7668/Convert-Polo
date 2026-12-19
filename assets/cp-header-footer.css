@@ -240,6 +240,16 @@
   background: #ffffff;
 }
 
+@media (hover: hover) {
+  .cp-menu-btn:hover {
+    background: #e55e25;
+  }
+
+  .cp-menu-btn:hover span {
+    background: #ffffff;
+  }
+}
+
 .cp-mobile-nav {
   pointer-events: auto;
   margin-top: 12px;
@@ -337,6 +347,14 @@
   .cp-menu-btn {
     display: inline-flex;
     padding: 10px;
+  }
+
+  .cp-mobile-nav[hidden] {
+    display: none;
+  }
+
+  .cp-mobile-nav.is-open {
+    display: block;
   }
 }
 
