@@ -3152,6 +3152,8 @@ details-disclosure > details {
 :root {
   --buttons-radius: 999px;
   --buttons-radius-outset: 999px;
+  --variant-pills-radius: 999px;
+  --variant-pills-border-width: 1px;
 }
 
 .button,
@@ -3201,5 +3203,37 @@ button.shopify-payment-button__button--unbranded:not([disabled]):hover {
 
 .ctl-btn:not(:disabled):hover {
   background: #cf4f22 !important;
+}
+
+body fieldset.product-form__input input[type='radio'] + label {
+  border: 1px solid #e55e25;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #e55e25;
+}
+
+body fieldset.product-form__input input[type='radio'] + label:hover {
+  border-color: #cf4f22;
+  background-color: #fff5f1;
+}
+
+body fieldset.product-form__input input[type='radio']:checked + label {
+  border-color: #e55e25;
+  background-color: #e55e25;
+  color: #ffffff;
+}
+
+body fieldset.product-form__input input[type='radio']:disabled + label,
+body fieldset.product-form__input input[type='radio'].disabled + label {
+  border-color: #d9d9d9;
+  background-color: #f8f8f8;
+  color: #999999;
+}
+
+body fieldset.product-form__input input[type='radio']:disabled:checked + label,
+body fieldset.product-form__input input[type='radio'].disabled:checked + label {
+  border-color: #e55e25;
+  background-color: #e55e25;
+  color: rgba(255, 255, 255, 0.75);
 }
 /* End of Global styling for cta's */
